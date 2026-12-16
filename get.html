@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GET API Example</title>
+</head>
+<body>
+
+    <h2>GET API - Fetch User</h2>
+
+    <button onclick="getUser()">Get User</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function getUser() {
+
+            try {
+                const response = await fetch("https://dummyjson.com/users/1");
+
+                const data = await response.json();
+
+                document.getElementById("result").innerHTML =
+                    "Name: " + data.firstName + " " + data.lastName +
+                    "<br>Email: " + data.email +
+                    "<br>Age: " + data.age;
+
+            } catch (error) {
+                document.getElementById("result").textContent =
+                    "Unable to connect to server";
+            }
+        }
+    </script>
+
+</body>
+</html>

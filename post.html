@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>POST API Example</title>
+</head>
+<body>
+
+    <h2>POST API - Create User</h2>
+
+    <input type="text" id="firstName" placeholder="Enter First Name">
+    <br><br>
+
+    <input type="text" id="lastName" placeholder="Enter Last Name">
+    <br><br>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <br><br>
+
+    <button onclick="createUser()">Submit</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function createUser() {
+
+            const firstName =
+                document.getElementById("firstName").value;
+
+            const lastName =
+                document.getElementById("lastName").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            if (!firstName || !lastName || !email) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            try {
+
+                const response = await fetch("https://dummyjson.com/users/add", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error("Failed to create user");
+                }
+
+                document.getElementById("result").innerHTML =
+                    "User Created Successfully!" +
+                    "<br>User ID: " + data.id +
+                    "<br>Name: " + data.firstName + " " + data.lastName +
+                    "<br>Email: " + data.email;
+
+            } catch (error) {
+
+                document.getElementById("result").textContent =
+                    "Error creating user";
+
+                console.log(error);
+            }
+        }
+    </script>
+
+</body>
+</html>

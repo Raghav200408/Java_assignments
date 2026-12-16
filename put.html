@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PUT API Example</title>
+</head>
+<body>
+
+    <h2>Update User</h2>
+
+    <input type="number" id="userId" placeholder="Enter User ID">
+    <br><br>
+
+    <input type="text" id="firstName" placeholder="Enter First Name">
+    <br><br>
+
+    <input type="text" id="lastName" placeholder="Enter Last Name">
+    <br><br>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <br><br>
+
+    <button onclick="updateUser()">Update User</button>
+
+    <p id="result"></p>
+
+    <script>
+
+        async function updateUser() {
+
+            // Get input values
+
+            const userId = document.getElementById("userId").value;
+            const firstName = document.getElementById("firstName").value;
+            const lastName = document.getElementById("lastName").value;
+            const email = document.getElementById("email").value;
+
+            try {
+
+                // PUT API request
+
+                const response = await fetch(
+                    `https://dummyjson.com/users/${userId}`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            firstName: firstName,
+                            lastName: lastName,
+                            email: email
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok) {
+
+                    document.getElementById("result").innerHTML =
+                        "User Updated Successfully!<br>" +
+                        "Name: " + data.firstName + " " + data.lastName +
+                        "<br>Email: " + data.email;
+
+                } else {
+
+                    document.getElementById("result").textContent =
+                        data.message || "Update Failed!";
+
+                }
+
+            } catch (error) {
+
+                console.log("Error:", error);
+
+                document.getElementById("result").textContent =
+                    "Unable to connect to server.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

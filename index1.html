@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional User Dashboard</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 18px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* LOGIN PAGE */
+
+        #loginPage {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+
+            background:
+                radial-gradient(circle at 12% 15%,
+                    rgba(196,190,255,0.42), transparent 32%),
+                radial-gradient(circle at 88% 82%,
+                    rgba(181,235,224,0.48), transparent 30%),
+                linear-gradient(135deg,
+                    #f7f8ff, #eef3ff 55%, #f1fbf8);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            background: #ffffff;
+            border: 1px solid #e8ecf3;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(30,40,80,0.10);
+        }
+
+        .brand {
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 23px;
+            border-radius: 15px;
+            background: linear-gradient(135deg,#6866ed,#4543bd);
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .brand p {
+            color: #778198;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #414b60;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e0e5ef;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfcfe;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #5755d9;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(87,85,217,0.10);
+        }
+
+        .primary-btn {
+            width: 100%;
+            margin-top: 5px;
+            padding: 15px;
+            background: #5755d9;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 8px 18px rgba(87,85,217,0.2);
+        }
+
+        .primary-btn:hover,
+        .update-btn:hover {
+            background: #4543bd;
+        }
+
+        /* MESSAGES */
+
+        .status-message {
+            display: none;
+            padding: 13px 15px;
+            margin-top: 17px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #e9f8f1;
+            color: #137653;
+        }
+
+        .status-message.error {
+            display: block;
+            background: #fff0f1;
+            color: #b52d3e;
+        }
+
+        /* DASHBOARD */
+
+        #dashboardPage {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 250px;
+            padding: 30px 19px;
+            background: #191d36;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            padding: 0 12px 35px;
+            font-size: 19px;
+        }
+
+        .sidebar p {
+            padding: 0 12px;
+            margin-bottom: 13px;
+            color: #858ba8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            color: #b8bdd1;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(111,108,237,0.22);
+            color: white;
+        }
+
+        .sidebar a span {
+            margin-right: 10px;
+        }
+
+        .main-content {
+            width: calc(100% - 250px);
+            margin-left: 250px;
+            padding: 35px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+        }
+
+        .topbar p {
+            margin-top: 6px;
+            color: #778198;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            background: white;
+            border: 1px solid #e8ecf3;
+            color: #596176;
+        }
+
+        .logout-btn:hover {
+            background: #fff1f2;
+            color: #d94b5b;
+        }
+
+        /* PROFILE BANNER */
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 30px;
+            margin-bottom: 22px;
+            border-radius: 16px;
+            color: white;
+            background: linear-gradient(112deg,#4e4bc4,#6966e8,#8582f3);
+        }
+
+        .avatar {
+            width: 75px;
+            height: 75px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            background: white;
+            color: #5755d9;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 7px;
+            font-size: 21px;
+        }
+
+        .profile-card p {
+            margin-top: 5px;
+            color: #e6e6ff;
+            font-size: 13px;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 17px;
+            margin-bottom: 23px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            border: 1px solid #e8ecf3;
+            border-radius: 13px;
+            background: white;
+        }
+
+        .stat-card p {
+            margin-bottom: 10px;
+            color: #778198;
+            font-size: 12px;
+        }
+
+        .stat-card h3 {
+            overflow-wrap: anywhere;
+            font-size: 19px;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-card {
+            padding: 26px;
+            margin-bottom: 22px;
+            border: 1px solid #e8ecf3;
+            border-radius: 14px;
+            background: white;
+            scroll-margin-top: 25px;
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .section-heading p {
+            margin-top: 6px;
+            color: #778198;
+            font-size: 12px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 14px;
+        }
+
+        .detail-item {
+            padding: 17px;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            background: #fafbfe;
+        }
+
+        .detail-item p {
+            margin-bottom: 8px;
+            color: #8991a4;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .detail-item h4 {
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .edit-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 0 18px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .update-btn {
+            background: #5755d9;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #fff1f2;
+            border: 1px solid #ffe0e4;
+            color: #d94b5b;
+        }
+
+        .delete-btn:hover {
+            background: #ffe3e7;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 760px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .sidebar h2 {
+                padding-bottom: 18px;
+            }
+
+            .sidebar p {
+                display: none;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main-content {
+                width: 100%;
+                margin-left: 0;
+                padding: 24px 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 520px) {
+            .login-card {
+                padding: 30px 24px;
+            }
+
+            .details-grid,
+            .edit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+
+            .avatar {
+                width: 58px;
+                height: 58px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <div id="loginPage">
+
+        <div class="login-card">
+
+            <div class="brand">
+                <div class="brand-icon">U</div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your dashboard</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="loginButton">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p id="message" class="status-message"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD PAGE -->
+
+    <div id="dashboardPage">
+
+        <div class="layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar">
+
+                <h2>USER PANEL</h2>
+
+                <p>Navigation</p>
+
+                <a class="active" onclick="showSection('overview',this)">
+                    <span>◈</span> Overview
+                </a>
+
+                <a onclick="showSection('detailsSection',this)">
+                    <span>▤</span> User Details
+                </a>
+
+                <a onclick="showSection('editSection',this)">
+                    <span>✎</span> Edit Profile
+                </a>
+
+            </aside>
+
+
+            <!-- MAIN CONTENT -->
+
+            <main class="main-content">
+
+                <div class="topbar">
+
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Manage your account and profile details.</p>
+                    </div>
+
+                    <button class="logout-btn" onclick="logout()">
+                        Logout
+                    </button>
+
+                </div>
+
+                <div id="dashboardMessage" class="status-message"></div>
+
+
+                <!-- OVERVIEW -->
+
+                <section id="overview">
+
+                    <div class="profile-card">
+
+                        <div class="avatar" id="avatar">U</div>
+
+                        <div>
+                            <h2>Welcome, <span id="welcome"></span>!</h2>
+                            <p>Good to see you again.</p>
+                            <p id="profileEmail"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+                            <p>User ID</p>
+                            <h3 id="userId">-</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Username</p>
+                            <h3 id="userName">-</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Gender</p>
+                            <h3 id="gender">-</h3>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- USER DETAILS -->
+
+                <section id="detailsSection" class="content-card">
+
+                    <div class="section-heading">
+                        <h2>Personal Information</h2>
+                        <p>Your account information</p>
+                    </div>
+
+                    <div class="details-grid">
+
+                        <div class="detail-item">
+                            <p>First Name</p>
+                            <h4 id="firstName">-</h4>
+                        </div>
+
+                        <div class="detail-item">
+                            <p>Last Name</p>
+                            <h4 id="lastName">-</h4>
+                        </div>
+
+                        <div class="detail-item">
+                            <p>Email Address</p>
+                            <h4 id="email">-</h4>
+                        </div>
+
+                        <div class="detail-item">
+                            <p>Username</p>
+                            <h4 id="detailUsername">-</h4>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDIT PROFILE -->
+
+                <section id="editSection" class="content-card">
+
+                    <div class="section-heading">
+                        <h2>Edit Profile</h2>
+                        <p>Update your personal information</p>
+                    </div>
+
+                    <form id="updateForm">
+
+                        <div class="edit-grid">
+
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input
+                                    type="text"
+                                    id="editFirstName"
+                                    placeholder="First Name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input
+                                    type="text"
+                                    id="editLastName"
+                                    placeholder="Last Name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Email Address</label>
+                                <input
+                                    type="email"
+                                    id="editEmail"
+                                    placeholder="Email Address"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="update-btn"
+                            id="updateButton">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ACCOUNT ACTIONS -->
+
+                <section class="content-card">
+
+                    <div class="section-heading">
+                        <h2>Account Actions</h2>
+                        <p>Manage your account</p>
+                    </div>
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteUser()"
+                        id="deleteButton">
+                        Delete Account
+                    </button>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // DISPLAY MESSAGE
+
+        function showMessage(elementId, message, type) {
+
+            const element = document.getElementById(elementId);
+
+            element.textContent = message;
+
+            element.className = "status-message " + type;
+
+        }
+
+
+        // SIDEBAR NAVIGATION
+
+        function showSection(sectionId, clickedLink) {
+
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            document.querySelectorAll(".sidebar a").forEach(function(link) {
+                link.classList.remove("active");
+            });
+
+            clickedLink.classList.add("active");
+
+        }
+
+
+        // POST API - LOGIN
+
+        const loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const loginButton =
+                document.getElementById("loginButton");
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+            try {
+
+                const response = await fetch(
+                    "https://dummyjson.com/auth/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            username: username,
+                            password: password
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Invalid Login");
+                }
+
+                localStorage.setItem("token", data.accessToken);
+
+                const success = await getUserDetails();
+
+                if (success) {
+                    loginForm.reset();
+                } else {
+                    showMessage(
+                        "message",
+                        "Unable to load account details.",
+                        "error"
+                    );
+                }
+
+            } catch (error) {
+
+                showMessage(
+                    "message",
+                    error.message || "Unable to connect to server.",
+                    "error"
+                );
+
+                console.error("Login Error:", error);
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In";
+
+            }
+
+        });
+
+
+        // GET API - FETCH USER DETAILS
+
+        async function getUserDetails() {
+
+            const token = localStorage.getItem("token");
+
+            try {
+
+                const response = await fetch(
+                    "https://dummyjson.com/auth/me",
+                    {
+                        method: "GET",
+
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                const user = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        user.message || "Unable to fetch user details"
+                    );
+                }
+
+                // PROFILE INFORMATION
+
+                document.getElementById("welcome").textContent =
+                    user.firstName;
+
+                document.getElementById("profileEmail").textContent =
+                    user.email;
+
+                document.getElementById("avatar").textContent =
+                    user.firstName.charAt(0).toUpperCase();
+
+                // USER DETAILS
+
+                document.getElementById("userId").textContent =
+                    user.id;
+
+                document.getElementById("userName").textContent =
+                    user.username;
+
+                document.getElementById("gender").textContent =
+                    user.gender;
+
+                document.getElementById("firstName").textContent =
+                    user.firstName;
+
+                document.getElementById("lastName").textContent =
+                    user.lastName;
+
+                document.getElementById("email").textContent =
+                    user.email;
+
+                document.getElementById("detailUsername").textContent =
+                    user.username;
+
+                // FILL EDIT FORM
+
+                document.getElementById("editFirstName").value =
+                    user.firstName;
+
+                document.getElementById("editLastName").value =
+                    user.lastName;
+
+                document.getElementById("editEmail").value =
+                    user.email;
+
+                // SAVE USER ID
+
+                localStorage.setItem("userId", user.id);
+
+                // SHOW DASHBOARD
+
+                document.getElementById("loginPage").style.display =
+                    "none";
+
+                document.getElementById("dashboardPage").style.display =
+                    "block";
+
+                return true;
+
+            } catch (error) {
+
+                console.error("GET Error:", error);
+
+                localStorage.removeItem("token");
+                localStorage.removeItem("userId");
+
+                return false;
+
+            }
+
+        }
+
+
+        // PUT API - UPDATE USER
+
+        const updateForm = document.getElementById("updateForm");
+
+        updateForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const token = localStorage.getItem("token");
+            const userId = localStorage.getItem("userId");
+
+            const firstName =
+                document.getElementById("editFirstName").value.trim();
+
+            const lastName =
+                document.getElementById("editLastName").value.trim();
+
+            const email =
+                document.getElementById("editEmail").value.trim();
+
+            const updateButton =
+                document.getElementById("updateButton");
+
+            if (!firstName || !lastName || !email) {
+
+                showMessage(
+                    "dashboardMessage",
+                    "Please fill all fields!",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            updateButton.disabled = true;
+            updateButton.textContent = "Saving...";
+
+            try {
+
+                const response = await fetch(
+                    `https://dummyjson.com/users/${userId}`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": "Bearer " + token
+                        },
+
+                        body: JSON.stringify({
+                            firstName: firstName,
+                            lastName: lastName,
+                            email: email
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Update Failed");
+                }
+
+                // UPDATE DASHBOARD
+
+                document.getElementById("welcome").textContent =
+                    data.firstName;
+
+                document.getElementById("avatar").textContent =
+                    data.firstName.charAt(0).toUpperCase();
+
+                document.getElementById("profileEmail").textContent =
+                    data.email;
+
+                document.getElementById("firstName").textContent =
+                    data.firstName;
+
+                document.getElementById("lastName").textContent =
+                    data.lastName;
+
+                document.getElementById("email").textContent =
+                    data.email;
+
+                showMessage(
+                    "dashboardMessage",
+                    "Profile updated successfully!",
+                    "success"
+                );
+
+            } catch (error) {
+
+                console.error("PUT Error:", error);
+
+                showMessage(
+                    "dashboardMessage",
+                    error.message || "Unable to update user.",
+                    "error"
+                );
+
+            } finally {
+
+                updateButton.disabled = false;
+                updateButton.textContent = "Save Changes";
+
+            }
+
+        });
+
+
+        // DELETE API - DELETE USER
+
+        async function deleteUser() {
+
+            const token = localStorage.getItem("token");
+            const userId = localStorage.getItem("userId");
+
+            const deleteButton =
+                document.getElementById("deleteButton");
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this account?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            deleteButton.disabled = true;
+            deleteButton.textContent = "Deleting...";
+
+            try {
+
+                const response = await fetch(
+                    `https://dummyjson.com/users/${userId}`,
+                    {
+                        method: "DELETE",
+
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Delete Failed");
+                }
+
+                alert("User Deleted Successfully!");
+
+                logout();
+
+            } catch (error) {
+
+                console.error("DELETE Error:", error);
+
+                showMessage(
+                    "dashboardMessage",
+                    error.message || "Unable to delete user.",
+                    "error"
+                );
+
+            } finally {
+
+                deleteButton.disabled = false;
+                deleteButton.textContent = "Delete Account";
+
+            }
+
+        }
+
+
+        // LOGOUT FUNCTION
+
+        function logout() {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("userId");
+
+            document.getElementById("dashboardPage").style.display =
+                "none";
+
+            document.getElementById("loginPage").style.display =
+                "flex";
+
+            document.getElementById("loginForm").reset();
+
+            document.getElementById("message").textContent = "";
+            document.getElementById("message").className =
+                "status-message";
+
+            document.getElementById("dashboardMessage").textContent = "";
+            document.getElementById("dashboardMessage").className =
+                "status-message";
+
+        }
+
+    </script>
+
+</body>
+</html>
