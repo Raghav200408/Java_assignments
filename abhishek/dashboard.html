@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HintMatrix | Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Dashboard</h1>
+        <button id="logoutBtn" type="button">Logout</button>
+      </header>
+
+      <p class="intro">Your person details from the demo API</p>
+      <p id="message" role="status" aria-live="polite">Loading details...</p>
+      <div id="userDetails"></div>
+
+      <section class="api-tests">
+        <h2>Test HTTP Methods</h2>
+        <p>Click a method to view its mock API response.</p>
+
+        <div class="method-buttons">
+          <button type="button" data-method="POST">POST</button>
+          <button type="button" data-method="GET">GET</button>
+          <button type="button" data-method="PUT">PUT</button>
+          <button type="button" data-method="PATCH">PATCH</button>
+          <button type="button" data-method="DELETE">DELETE</button>
+        </div>
+
+        <pre id="apiResult">Click a method to see its response.</pre>
+      </section>
+    </main>
+
+    <script>
+      const token = sessionStorage.getItem("authToken");
+      const message = document.getElementById("message");
+      const details = document.getElementById("userDetails");
+
+      if (!token) {
+        window.location.replace("index.html");
+      } else {
+        loadDetails();
+      }
+
+      async function loadDetails() {
+        try {
+          const response = await fetch("https://dummyjson.com/auth/me", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+
+          const user = await response.json();
+
+          if (!response.ok) {
+            throw new Error(user.message || "Could not load user details.");
+          }
+
+          const rows = [
+            ["ID", user.id],
+            ["Username", user.username],
+            ["First name", user.firstName],
+            ["Last name", user.lastName],
+            ["Email", user.email],
+            ["Gender", user.gender],
+            ["Age", user.age],
+            ["Phone", user.phone],
+            ["University", user.university],
+          ];
+
+          const table = document.createElement("table");
+
+          for (const [label, value] of rows) {
+            if (value == null || value === "") continue;
+
+            const row = document.createElement("tr");
+            const heading = document.createElement("th");
+            const cell = document.createElement("td");
+
+            heading.textContent = label;
+            cell.textContent = String(value);
+            row.append(heading, cell);
+            table.appendChild(row);
+          }
+
+          details.replaceChildren(table);
+          message.textContent =
+            "Login successful. Here are the account details.";
+        } catch (error) {
+          message.textContent = error.message;
+          message.style.color = "#dc2626";
+        }
+      }
+
+      const apiResult = document.getElementById("apiResult");
+
+      async function runMethod(method) {
+        apiResult.textContent = `${method} request loading...`;
+
+        const url =
+          method === "POST"
+            ? "https://dummyjson.com/posts/add"
+            : "https://dummyjson.com/posts/1";
+
+        const options = {
+          method,
+          headers: {},
+        };
+
+        if (["POST", "PUT", "PATCH"].includes(method)) {
+          options.headers["Content-Type"] = "application/json";
+          options.body = JSON.stringify(
+            method === "PATCH"
+              ? { title: "Updated title from dashboard" }
+              : {
+                  title: "HintMatrix API method demo",
+                  body: "Sample dashboard request",
+                  userId: 1,
+                },
+          );
+        }
+
+        try {
+          const response = await fetch(url, options);
+          const text = await response.text();
+          let data = text;
+
+          if (text) {
+            try {
+              data = JSON.parse(text);
+            } catch {
+              // Keep a non-JSON response as text.
+            }
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              typeof data === "object"
+                ? data.message || `HTTP ${response.status}`
+                : `HTTP ${response.status}: ${data}`,
+            );
+          }
+
+          apiResult.textContent = JSON.stringify(
+            {
+              method,
+              status: response.status,
+              response: data,
+            },
+            null,
+            2,
+          );
+        } catch (error) {
+          apiResult.textContent = `${method} error: ${error.message}`;
+        }
+      }
+
+      document.querySelectorAll("[data-method]").forEach((button) => {
+        button.addEventListener("click", () => {
+          runMethod(button.dataset.method);
+        });
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("authToken");
+        window.location.replace("index.html");
+      });
+    </script>
+  </body>
+</html>
