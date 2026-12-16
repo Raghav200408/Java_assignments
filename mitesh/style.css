@@ -1,0 +1,202 @@
+/* General Styling */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Login Page */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+}
+
+.login-box {
+  background-color: white;
+  padding: 40px 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.login-box h2 {
+  color: #333;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+
+.form-label {
+  font-weight: 600;
+  color: #444;
+}
+
+/* Input Fields */
+
+.form-control {
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  font-size: 15px;
+}
+
+.form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 6px rgba(102, 126, 234, 0.3);
+}
+
+/* Buttons */
+
+.btn-primary {
+  height: 48px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #5269d5, #633b91);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Login Message */
+
+#message {
+  font-size: 15px;
+  font-weight: 600;
+  color: black;
+}
+
+/* Dashboard Page */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding-bottom: 30px;
+}
+
+.dashboard-box {
+  background-color: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-box h2 {
+  color: #333;
+  font-weight: 700;
+}
+
+/* Profile Image */
+
+.profile-image {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #667eea;
+}
+
+/* Dashboard Table */
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th {
+  background-color: #667eea;
+  color: white;
+}
+
+.table td {
+  padding: 12px;
+}
+
+.table td:first-child {
+  font-weight: 600;
+  width: 35%;
+}
+
+/* CRUD Buttons */
+
+.crud-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  width: 100%;
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.crud-buttons button {
+  width: 100%;
+  height: 45px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Individual Button Colors */
+
+#getButton {
+  background-color: #0d6efd;
+}
+
+#postButton {
+  background-color: #198754;
+}
+
+#putButton {
+  background-color: #fd7e14;
+}
+
+#patchButton {
+  background-color: #6f42c1;
+}
+
+#deleteButton {
+  background-color: #dc3545;
+}
+
+/* Hover Effects */
+
+.crud-buttons button:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+  .crud-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
