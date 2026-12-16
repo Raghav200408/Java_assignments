@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <div class="dashboard-header">
+
+            <h2>User Dashboard</h2>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+        <p id="message"></p>
+
+        <!-- USER DETAILS -->
+
+        <div id="userDetails"></div>
+
+
+        <!-- FIVE HTTP METHODS -->
+
+        <h3>Test HTTP Methods</h3>
+
+        <button onclick="testPOST()">POST</button>
+
+        <button onclick="testGET()">GET</button>
+
+        <button onclick="testPUT()">PUT</button>
+
+        <button onclick="testPATCH()">PATCH</button>
+
+        <button onclick="testDELETE()">DELETE</button>
+
+
+        <!-- API RESPONSE -->
+
+        <h3>API Response</h3>
+
+        <pre id="apiResult">
+Click any method button to see the response.
+        </pre>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
